@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Riwi Jobs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-purple-500 cursor-pointer"
+                        onclick="window.location.href='index.html'">Riwi Jobs</span>
+                    <span
+                        class="ml-4 text-xs bg-gray-700 px-2 py-1 rounded text-purple-300 uppercase tracking-wide">Gestión</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="user-role-badge"
+                        class="px-3 py-1 bg-purple-900 text-purple-200 rounded-full text-xs font-bold">GESTOR</span>
+                    <button onclick="logout()"
+                        class="text-red-400 hover:text-red-300 text-sm font-medium">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold">Gestión de Vacantes</h1>
+            <button onclick="showCreateModal()"
+                class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2">
+                <span>+</span> Nueva Vacante
+            </button>
+        </div>
+
+        <!-- Vacancies Table -->
+        <div class="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 shadow-xl">
+            <table class="w-full text-left">
+                <thead class="bg-gray-700 text-gray-300 uppercase text-xs">
+                    <tr>
+                        <th class="px-6 py-4">Título</th>
+                        <th class="px-6 py-4">Empresa</th>
+                        <th class="px-6 py-4">Ubicación</th>
+                        <th class="px-6 py-4">Cupo</th>
+                        <th class="px-6 py-4">Estado</th>
+                        <th class="px-6 py-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="vacancies-table-body" class="divide-y divide-gray-700 text-sm">
+                    <!-- Rows injected here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Create Vacancy Modal -->
+    <div id="create-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 backdrop-blur-sm">
+        <div
+            class="bg-gray-800 p-8 rounded-xl border border-gray-700 w-full max-w-2xl relative h-[90vh] overflow-y-auto">
+            <button onclick="closeModals()" class="absolute top-4 right-4 text-gray-400 hover:text-white">✕</button>
+            <h2 class="text-2xl font-bold mb-6 text-center">Crear Nueva Vacante</h2>
+            <form id="create-vacancy-form" class="space-y-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-400">Título</label>
+                    <input type="text" name="title" required
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-400">Descripción</label>
+                    <textarea name="description" rows="4" required
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Empresa</label>
+                    <input type="text" name="company" required
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Salario</label>
+                    <input type="text" name="salaryRange" required
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Tecnologías</label>
+                    <input type="text" name="technologies" required
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Seniority</label>
+                    <select name="seniority" id=""
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                        <option value="junior">Junior</option>
+                        <option value="mid-level">Mid-level</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Ubicación</label>
+                    <select name="location" id=""
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                        <option value="medellin">Medellín</option>
+                        <option value="barranquilla">Barranquilla</option>
+                        <option value="bogota">Bogotá</option>
+                        <option value="cartagena">Cartagena</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Modalidad</label>
+                    <select name="modality"
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                        <option value="remote">Remoto</option>
+                        <option value="hybrid">Híbrido</option>
+                        <option value="onsite">Presencial</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400">Cupo Máximo</label>
+                    <input type="number" name="maxApplicants" required min="1"
+                        class="mt-1 block w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 focus:ring-purple-500 focus:border-purple-500">
+                </div>
+
+                <div class="md:col-span-2 pt-4">
+                    <button type="submit"
+                        class="w-full bg-purple-600 hover:bg-purple-700 py-3 rounded-lg font-bold transition-colors shadow-lg shadow-purple-900/20">Publicar
+                        Vacante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    <script>
+        // Check permissions on load
+        if (!isGestorOrAdmin()) {
+            window.location.href = 'index.html';
+        }
+        loadDashboardVacancies();
+    </script>
+</body>
+
+</html>
