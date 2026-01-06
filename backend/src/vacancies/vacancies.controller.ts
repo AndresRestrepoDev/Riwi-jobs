@@ -29,6 +29,13 @@ export class VacanciesController {
         return this.vacanciesService.findAll(Number(page), Number(limit));
     }
 
+    @Get('all')
+    @Roles(UserRole.GESTOR, UserRole.ADMIN)
+    @ApiOperation({ summary: 'Get all vacancies (Gestor/Admin only)' })
+    alls() {
+        return this.vacanciesService.Alls();
+    }
+
     @Get(':id')
     @ApiOperation({ summary: 'Get vacancy by ID' })
     findOne(@Param('id', ParseUUIDPipe) id: string) {

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiwiJobs | Iniciar sesión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">RJ</span>
+        <span class="brand-name">RiwiJobs</span>
+      </a>
+
+      <nav class="nav-actions">
+        <a href="register.html" class="btn btn-primary">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Bienvenido de nuevo</h1>
+      <p class="auth-subtitle">
+        Inicia sesión para acceder a tus vacantes, postulaciones y panel según tu rol.
+      </p>
+
+      <form id="loginForm" class="auth-form">
+        <label class="field">
+          <span>Correo</span>
+          <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" id="password" placeholder="••••••••" required minlength="6" />
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full">
+          Iniciar sesión
+        </button>
+
+        <div id="message" class="message hidden"></div>
+
+        <p class="auth-footer">
+          ¿No tienes cuenta?
+          <a href="register.html">Regístrate aquí</a>
+        </p>
+      </form>
+
+      <div class="auth-tip">
+        <strong>Tip:</strong> Puedes iniciar sesión con credenciales de Admin o Gestor para ver sus paneles.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // protección: si ya hay sesión, redirigir directo
+    redirectIfAuthenticated();
+    initLogin();
+  </script>
+</body>
+</html>

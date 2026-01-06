@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiwiJobs | Registrarse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">RJ</span>
+        <span class="brand-name">RiwiJobs</span>
+      </a>
+
+      <nav class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Crea tu cuenta</h1>
+      <p class="auth-subtitle">
+        Regístrate como coder y comienza a postularte a vacantes activas.
+      </p>
+
+      <form id="registerForm" class="auth-form">
+        <label class="field">
+          <span>Nombre completo</span>
+          <input type="text" id="name" placeholder="Ej: Miguel Zapata" required minlength="3" />
+        </label>
+
+        <label class="field">
+          <span>Correo</span>
+          <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" id="password" placeholder="••••••••" required minlength="6" />
+        </label>
+
+        <label class="field">
+          <span>Confirmar contraseña</span>
+          <input type="password" id="confirmPassword" placeholder="••••••••" required minlength="6" />
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full">
+          Registrarme
+        </button>
+
+        <div id="message" class="message hidden"></div>
+
+        <p class="auth-footer">
+          ¿Ya tienes cuenta?
+          <a href="login.html">Inicia sesión aquí</a>
+        </p>
+      </form>
+
+      <div class="auth-tip">
+        <strong>Nota:</strong> El registro crea una cuenta con rol <b>CODER</b> por defecto.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/register.js"></script>
+  <script>
+    redirectIfAuthenticated();
+    initRegister();
+  </script>
+</body>
+</html>

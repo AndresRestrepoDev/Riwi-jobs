@@ -25,6 +25,12 @@ export class VacanciesService {
         });
     }
 
+    async Alls() {
+        return await this.vacancyRepository.find({
+            order: { createdAt: 'DESC' },
+        });
+    }
+
     async findOne(id: string): Promise<Vacancy> {
         const vacancy = await this.vacancyRepository.findOne({ where: { id } });
         if (!vacancy) {

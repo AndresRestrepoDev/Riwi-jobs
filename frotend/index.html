@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiwiJobs | Conecta tu talento con oportunidades</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand">
+        <span class="brand-logo">RJ</span>
+        <span class="brand-name">RiwiJobs</span>
+      </div>
+
+      <nav class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+        <a href="register.html" class="btn btn-primary">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Impulsa tu carrera como desarrollador.</h1>
+          <p class="hero-subtitle">
+            RiwiJobs conecta a coders con vacantes reales según sus habilidades, experiencia y aspiraciones.
+            Postúlate con confianza y encuentra el lugar donde tu talento crece.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="register.html" class="btn btn-primary btn-lg">Empezar ahora</a>
+            <a href="login.html" class="btn btn-outline btn-lg">Ya tengo cuenta</a>
+          </div>
+
+          <p class="hero-quote">
+            “La oportunidad no se encuentra; se construye con preparación y constancia.”
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <h2>¿Qué puedes hacer en RiwiJobs?</h2>
+          <ul class="feature-list">
+            <li><strong>Explorar</strong> vacantes activas según tu perfil.</li>
+            <li><strong>Postularte</strong> a oportunidades con cupos disponibles.</li>
+            <li><strong>Gestionar</strong> tus postulaciones desde un solo lugar.</li>
+            <li><strong>Crecer</strong> en un ecosistema diseñado para coders.</li>
+          </ul>
+
+          <div class="info-badge">
+            <span class="dot"></span>
+            Plataforma orientada a talentos tech
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+      <div class="container">
+        <h2 class="section-title">Por qué RiwiJobs</h2>
+        <p class="section-subtitle">
+          Una plataforma simple, clara y efectiva para acercarte a oportunidades reales.
+        </p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Vacantes reales</h3>
+            <p>Oportunidades activas con información clara sobre el rol, modalidad y requisitos.</p>
+          </article>
+
+          <article class="card">
+            <h3>Postulación rápida</h3>
+            <p>En pocos clics puedes postularte y llevar el control de tus aplicaciones.</p>
+          </article>
+
+          <article class="card">
+            <h3>Enfoque en coders</h3>
+            <p>Diseñado para el ecosistema tech: habilidades, seniority, stack y crecimiento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-content">
+        <h2>Tu próximo reto profesional te está esperando.</h2>
+        <p>
+          Regístrate como coder y empieza a postularte a vacantes activas hoy mismo.
+        </p>
+        <a href="register.html" class="btn btn-primary btn-lg">Registrarme</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> RiwiJobs. Todos los derechos reservados.</p>
+      <p class="footer-note">Construido para conectar talento con oportunidades.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

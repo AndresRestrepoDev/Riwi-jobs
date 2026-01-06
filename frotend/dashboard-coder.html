@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiwiJobs | Panel Coder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">RJ</span>
+        <span class="brand-name">RiwiJobs</span>
+      </a>
+
+      <nav class="nav-actions coder-nav">
+        <button class="btn btn-outline nav-btn active" data-view="vacanciesView">Vacantes</button>
+        <button class="btn btn-outline nav-btn" data-view="myAppsView">Mis postulaciones</button>
+        <button class="btn btn-primary" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container dashboard">
+    <section class="dashboard-header">
+      <h1 id="welcomeTitle">Panel Coder</h1>
+      <p class="dashboard-subtitle">
+        Explora vacantes activas y postúlate a oportunidades disponibles.
+      </p>
+    </section>
+
+    <!-- ALERT MESSAGE -->
+    <div id="pageMessage" class="message hidden"></div>
+
+    <!-- VACANCIES VIEW -->
+    <section id="vacanciesView" class="view">
+      <div class="view-header">
+        <h2>Vacantes activas</h2>
+        <div class="tools">
+          <input type="text" id="searchVacancies" placeholder="Buscar por título o empresa..." />
+        </div>
+      </div>
+
+      <div id="vacanciesLoader" class="loader hidden">Cargando vacantes...</div>
+      <div id="vacanciesList" class="cards-grid cards-grid-2"></div>
+      <div id="vacanciesEmpty" class="empty-state hidden">
+        No hay vacantes activas por el momento.
+      </div>
+    </section>
+
+    <!-- MY APPLICATIONS VIEW -->
+    <section id="myAppsView" class="view hidden">
+      <div class="view-header">
+        <h2>Mis postulaciones</h2>
+      </div>
+
+      <div id="appsLoader" class="loader hidden">Cargando postulaciones...</div>
+      <div id="appsList" class="table-wrap"></div>
+      <div id="appsEmpty" class="empty-state hidden">
+        Aún no tienes postulaciones.
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/coder-dashboard.js"></script>
+  <script>
+    guardCoder();
+    initCoderDashboard();
+  </script>
+</body>
+</html>

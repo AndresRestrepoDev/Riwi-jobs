@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiwiJobs | Panel Gestor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">RJ</span>
+        <span class="brand-name">RiwiJobs</span>
+      </a>
+
+      <nav class="nav-actions coder-nav">
+        <button class="btn btn-outline nav-btn active" data-view="vacanciesView">Vacantes</button>
+        <button class="btn btn-outline nav-btn" data-view="appsView">Postulaciones</button>
+        <button class="btn btn-primary" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container dashboard">
+    <section class="dashboard-header">
+      <h1 id="welcomeTitle">Panel Gestor</h1>
+      <p class="dashboard-subtitle">
+        Crea y gestiona vacantes, activa/inactiva y revisa postulaciones por vacante.
+      </p>
+    </section>
+
+    <!-- ALERT MESSAGE -->
+    <div id="pageMessage" class="message hidden"></div>
+
+    <!-- VACANCIES VIEW -->
+    <section id="vacanciesView" class="view">
+      <div class="view-header">
+        <h2>Gestión de vacantes</h2>
+
+        <div class="tools">
+          <select id="statusFilter">
+            <option value="all">Todas</option>
+            <option value="active">Activas</option>
+            <option value="inactive">Inactivas</option>
+          </select>
+          <input type="text" id="searchVacancies" placeholder="Buscar por título o empresa..." />
+          <button class="btn btn-primary" id="openCreateModalBtn">+ Nueva vacante</button>
+        </div>
+      </div>
+
+      <div id="vacanciesLoader" class="loader hidden">Cargando vacantes...</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Empresa</th>
+              <th>Modalidad</th>
+              <th>Seniority</th>
+              <th>Cupos</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="vacanciesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="vacanciesEmpty" class="empty-state hidden">
+        No hay vacantes para mostrar.
+      </div>
+    </section>
+
+    <!-- APPLICATIONS VIEW -->
+    <section id="appsView" class="view hidden">
+      <div class="view-header">
+        <h2>Postulaciones</h2>
+
+        <div class="tools">
+          <select id="vacancyAppsFilter">
+            <option value="all">Todas las vacantes</option>
+          </select>
+          <input type="text" id="searchApps" placeholder="Buscar por usuario o vacante..." />
+        </div>
+      </div>
+
+      <div id="appsLoader" class="loader hidden">Cargando postulaciones...</div>
+
+      <div id="appsTableWrap" class="table-wrap"></div>
+
+      <div id="appsEmpty" class="empty-state hidden">
+        No hay postulaciones para mostrar.
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CREAR/EDITAR VACANTE -->
+  <div id="vacancyModal" class="modal hidden">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Nueva vacante</h3>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+
+      <form id="vacancyForm" class="auth-form">
+        <label class="field">
+          <span>Título</span>
+          <input type="text" id="title" required minlength="3" />
+        </label>
+
+        <label class="field">
+          <span>Descripción</span>
+          <input type="text" id="description" required minlength="3" />
+        </label>
+
+        <label class="field">
+          <span>Tecnologías (texto)</span>
+          <input type="text" id="technologies" placeholder="Ej: NestJS, PostgreSQL, Docker" required />
+        </label>
+
+        <div class="two-cols">
+          <label class="field">
+            <span>Seniority</span>
+            <select id="seniority" required>
+              <option value="junior">junior</option>
+              <option value="mid-level">mid-level</option>
+              <option value="senior">senior</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Modalidad</span>
+            <select id="modality" required>
+              <option value="remote">remote</option>
+              <option value="hybrid">hybrid</option>
+              <option value="presential">presential</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="two-cols">
+          <label class="field">
+            <span>Ubicación</span>
+            <input type="text" id="location" required />
+          </label>
+
+          <label class="field">
+            <span>Empresa</span>
+            <input type="text" id="company" required />
+          </label>
+        </div>
+
+        <div class="two-cols">
+          <label class="field">
+            <span>Rango salarial</span>
+            <input type="text" id="salaryRange" required />
+          </label>
+
+          <label class="field">
+            <span>Cupo máximo</span>
+            <input type="number" id="maxApplicants" required min="1" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full" id="saveVacancyBtn">
+          Guardar
+        </button>
+
+        <div id="modalMessage" class="message hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/gestor-dashboard.js"></script>
+  <script>
+    guardGestor();
+    initGestorDashboard();
+  </script>
+</body>
+</html>
