@@ -18,7 +18,10 @@ const CONFIG = {
     APPLY: "/api/applications",
     MY_APPLICATIONS: "/api/applications/my-applications",
     APPLICATIONS_ALL: "/api/applications/all",
-    APPLICATIONS_BY_VACANCY: (vacancyId) => `/api/applications/vacancy/${vacancyId}`
+    APPLICATIONS_BY_VACANCY: (vacancyId) => `/api/applications/vacancy/${vacancyId}`,
+    APPLICATION_BY_ID: (id) => `/api/applications/${id}`,
+
+    USERS: "/api/users",
+    USER_BY_ID: (id) => `/api/users/${id}`
   },
 };
-

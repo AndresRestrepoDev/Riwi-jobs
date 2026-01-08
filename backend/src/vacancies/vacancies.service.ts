@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Vacancy } from './entities/vacancy.entity';
+import { Application } from '../applications/entities/application.entity';
 import { CreateVacancyDto, UpdateVacancyDto } from './dto/create-vacancy.dto';
 
 @Injectable()
@@ -9,6 +10,8 @@ export class VacanciesService {
     constructor(
         @InjectRepository(Vacancy)
         private readonly vacancyRepository: Repository<Vacancy>,
+        @InjectRepository(Application)
+        private readonly applicationRepository: Repository<Application>,
     ) { }
 
     async create(createVacancyDto: CreateVacancyDto): Promise<Vacancy> {
@@ -49,5 +52,11 @@ export class VacanciesService {
         const vacancy = await this.findOne(id);
         vacancy.isActive = !vacancy.isActive;
         return await this.vacancyRepository.save(vacancy);
+    }
+
+    async remove(id: string): Promise<void> {
+        const vacancy = await this.findOne(id);
+        await this.applicationRepository.delete({ vacancyId: id });
+        await this.vacancyRepository.remove(vacancy);
     }
 }

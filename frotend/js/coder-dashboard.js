@@ -97,6 +97,7 @@ function applicationsTableTemplate(apps) {
           <th>Modalidad</th>
           <th>Seniority</th>
           <th>Fecha de postulación</th>
+          <th>Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -111,6 +112,11 @@ function applicationsTableTemplate(apps) {
               <td>${v.modality || "N/A"}</td>
               <td>${v.seniority || "N/A"}</td>
               <td>${date}</td>
+              <td>
+                <button class="btn btn-outline btn-sm withdraw-btn" data-id="${a.id}">
+                  Despostularme
+                </button>
+              </td>
             </tr>
           `;
         }).join("")}
@@ -212,6 +218,10 @@ async function renderMyApplications() {
   }
 
   container.innerHTML = applicationsTableTemplate(apps);
+
+  document.querySelectorAll(".withdraw-btn").forEach((btn) => {
+    btn.addEventListener("click", () => withdrawApplication(btn.dataset.id));
+  });
 }
 
 async function applyToVacancy(vacancyId) {
@@ -253,6 +263,23 @@ async function applyToVacancy(vacancyId) {
   setPageMessage("success", "Postulación registrada correctamente.");
 
   // refrescar ambas vistas
+  await renderMyApplications();
+  await renderVacancies();
+}
+
+async function withdrawApplication(applicationId) {
+  if (!confirm("¿Seguro que deseas despostularte de esta vacante?")) return;
+
+  const { ok, data } = await apiRequest(CONFIG.ENDPOINTS.APPLICATION_BY_ID(applicationId), {
+    method: "DELETE",
+  });
+
+  if (!ok) {
+    setPageMessage("error", data?.message || "No se pudo eliminar la postulación.");
+    return;
+  }
+
+  setPageMessage("success", "Postulación eliminada.");
   await renderMyApplications();
   await renderVacancies();
 }

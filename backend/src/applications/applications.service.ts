@@ -91,4 +91,17 @@ export class ApplicationsService {
             order: { appliedAt: 'DESC' },
         });
     }
+
+    async removeByUser(userId: string, applicationId: string) {
+        const application = await this.applicationRepository.findOne({
+            where: { id: applicationId, userId },
+        });
+
+        if (!application) {
+            throw new NotFoundException('Application not found');
+        }
+
+        await this.applicationRepository.remove(application);
+        return { message: 'Application removed successfully' };
+    }
 }

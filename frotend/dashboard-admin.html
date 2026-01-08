@@ -19,6 +19,7 @@
       <nav class="nav-actions coder-nav">
         <button class="btn btn-outline nav-btn active" data-view="vacanciesView">Vacantes</button>
         <button class="btn btn-outline nav-btn" data-view="appsView">Postulaciones</button>
+        <button class="btn btn-outline nav-btn" data-view="userView">Usuarios</button>
         <button class="btn btn-primary" id="logoutBtn">Logout</button>
       </nav>
     </div>
@@ -94,6 +95,37 @@
 
       <div id="appsEmpty" class="empty-state hidden">
         No hay postulaciones para mostrar.
+      </div>
+    </section>
+
+    <!-- USERS VIEW -->
+    <section id="userView" class="view hidden">
+      <div class="view-header">
+        <h2>Usuarios</h2>
+
+        <div class="tools">
+          <input type="text" id="searchUsers" placeholder="Buscar por nombre o correo..." />
+          <button class="btn btn-primary" id="openCreateUserModalBtn">+ Nuevo usuario</button>
+        </div>
+      </div>
+
+      <div id="usersLoader" class="loader hidden">Cargando usuarios...</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="usersEmpty" class="empty-state hidden">
+        No hay usuarios para mostrar.
       </div>
     </section>
   </main>
@@ -172,6 +204,49 @@
         </button>
 
         <div id="modalMessage" class="message hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CREAR/EDITAR USUARIO -->
+  <div id="userModal" class="modal hidden">
+    <div class="modal-backdrop" id="closeUserModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="userModalTitle">Nuevo usuario</h3>
+        <button class="modal-close" id="closeUserModalBtn">✕</button>
+      </div>
+
+      <form id="userForm" class="auth-form">
+        <label class="field">
+          <span>Nombre</span>
+          <input type="text" id="userName" required minlength="3" />
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="userEmail" required />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" id="userPassword" required minlength="6" />
+        </label>
+
+        <label class="field">
+          <span>Rol</span>
+          <select id="userRole" required>
+            <option value="admin">admin</option>
+            <option value="gestor">gestor</option>
+            <option value="coder">coder</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-lg w-full" id="saveUserBtn">
+          Guardar
+        </button>
+
+        <div id="userModalMessage" class="message hidden"></div>
       </form>
     </div>
   </div>

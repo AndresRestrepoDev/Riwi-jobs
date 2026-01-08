@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Query, UseGuards, ParseUUIDPipe, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Query, UseGuards, ParseUUIDPipe, ParseIntPipe, Delete } from '@nestjs/common';
 import { VacanciesService } from './vacancies.service';
 import { CreateVacancyDto, UpdateVacancyDto } from './dto/create-vacancy.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -30,7 +30,9 @@ export class VacanciesController {
     }
 
     @Get('all')
+    @UseGuards(JwtAuthGuard, RolesGuard)
     @Roles(UserRole.GESTOR, UserRole.ADMIN)
+    @ApiBearerAuth()
     @ApiOperation({ summary: 'Get all vacancies (Gestor/Admin only)' })
     alls() {
         return this.vacanciesService.Alls();
@@ -58,5 +60,14 @@ export class VacanciesController {
     @ApiOperation({ summary: 'Update vacancy status (Gestor/Admin only)' })
     updateStatus(@Param('id', ParseUUIDPipe) id: string, @Body('isActive') isActive: boolean) {
         return this.vacanciesService.updateStatus(id, isActive);
+    }
+
+    @Delete(':id')
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles(UserRole.GESTOR, UserRole.ADMIN)
+    @ApiBearerAuth()
+    @ApiOperation({ summary: 'Delete vacancy (Gestor/Admin only)' })
+    remove(@Param('id', ParseUUIDPipe) id: string) {
+        return this.vacanciesService.remove(id);
     }
 }

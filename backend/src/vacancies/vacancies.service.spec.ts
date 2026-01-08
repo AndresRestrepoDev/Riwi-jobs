@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { VacanciesService } from './vacancies.service';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Vacancy, VacancyModality } from './entities/vacancy.entity';
+import { Application } from '../applications/entities/application.entity';
 import { NotFoundException } from '@nestjs/common';
 
 const mockVacancyRepository = {
@@ -12,16 +13,25 @@ const mockVacancyRepository = {
     merge: jest.fn(),
 };
 
+const mockApplicationRepository = {
+    delete: jest.fn(),
+};
+
 describe('VacanciesService', () => {
     let service: VacanciesService;
 
     beforeEach(async () => {
+        jest.clearAllMocks();
         const module: TestingModule = await Test.createTestingModule({
             providers: [
                 VacanciesService,
                 {
                     provide: getRepositoryToken(Vacancy),
                     useValue: mockVacancyRepository,
+                },
+                {
+                    provide: getRepositoryToken(Application),
+                    useValue: mockApplicationRepository,
                 },
             ],
         }).compile();

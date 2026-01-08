@@ -41,9 +41,11 @@ function show(id) { document.getElementById(id).classList.remove("hidden"); }
 function hide(id) { document.getElementById(id).classList.add("hidden"); }
 
 function setActiveTab(viewId) {
-  const views = ["vacanciesView", "appsView"];
+  const views = ["vacanciesView", "appsView", "userView"];
   views.forEach((id) => {
     const el = document.getElementById(id);
+    if (!el) return;
+
     if (id === viewId) el.classList.remove("hidden");
     else el.classList.add("hidden");
   });
@@ -80,6 +82,7 @@ function vacancyRowTemplate(v) {
           <button class="btn btn-primary btn-sm status-btn" data-id="${v.id}">
             ${v.isActive ? "Inactivar" : "Activar"}
           </button>
+          <button class="btn btn-outline btn-sm delete-btn" data-id="${v.id}">Eliminar</button>
         </div>
       </td>
     </tr>
@@ -131,6 +134,11 @@ async function renderVacanciesTable() {
   // status listeners
   document.querySelectorAll(".status-btn").forEach((btn) => {
     btn.addEventListener("click", () => toggleVacancyStatus(btn.dataset.id));
+  });
+
+  // delete listeners
+  document.querySelectorAll(".delete-btn").forEach((btn) => {
+    btn.addEventListener("click", () => deleteVacancy(btn.dataset.id));
   });
 }
 
@@ -253,6 +261,27 @@ async function toggleVacancyStatus(id) {
   }
 
   setPageMessage("success", "Estado actualizado.");
+  await renderVacanciesTable();
+  await loadVacancyAppsSelect();
+}
+
+/* ---------------- DELETE ---------------- */
+async function deleteVacancy(id) {
+  const vacancy = VACANCIES_CACHE.find((v) => v.id === id);
+  const label = vacancy ? `${vacancy.title} - ${vacancy.company}` : "esta vacante";
+
+  if (!confirm(`¿Seguro que deseas eliminar ${label}?`)) return;
+
+  const { ok, data } = await apiRequest(CONFIG.ENDPOINTS.VACANCY_BY_ID(id), {
+    method: "DELETE",
+  });
+
+  if (!ok) {
+    setPageMessage("error", data?.message || "No se pudo eliminar la vacante.");
+    return;
+  }
+
+  setPageMessage("success", "Vacante eliminada.");
   await renderVacanciesTable();
   await loadVacancyAppsSelect();
 }
@@ -382,6 +411,9 @@ function initGestorDashboard() {
 
       if (view === "vacanciesView") await renderVacanciesTable();
       if (view === "appsView") await renderApplications();
+      if (view === "userView" && typeof renderUsersTable === "function") {
+        await renderUsersTable();
+      }
     });
   });
 

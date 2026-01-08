@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, UseGuards, Request, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, UseGuards, Request, ParseUUIDPipe, Delete } from '@nestjs/common';
 import { ApplicationsService } from './applications.service';
 import { CreateApplicationDto } from './dto/create-application.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -40,5 +40,12 @@ export class ApplicationsController {
     @ApiOperation({ summary: 'Get applications for a vacancy (Gestor/Admin only)' })
     findByVacancy(@Param('vacancyId', ParseUUIDPipe) vacancyId: string) {
         return this.applicationsService.findAllByVacancy(vacancyId);
+    }
+
+    @Delete(':id')
+    @Roles(UserRole.CODER)
+    @ApiOperation({ summary: 'Delete my application (Coder only)' })
+    remove(@Request() req, @Param('id', ParseUUIDPipe) id: string) {
+        return this.applicationsService.removeByUser(req.user.userId, id);
     }
 }
